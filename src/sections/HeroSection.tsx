@@ -17,7 +17,7 @@ export function HeroSection() {
     <section
       id="home"
       aria-labelledby="hero-heading"
-      className="relative isolate overflow-hidden pb-20 pt-14 sm:pb-24 sm:pt-20 lg:pb-32 lg:pt-24"
+      className="relative isolate flex min-h-[calc(100svh-4.5rem)] items-center overflow-hidden py-12 sm:py-16 lg:min-h-[calc(100svh-5rem)] lg:py-20"
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute inset-x-0 top-0 h-full bg-[radial-gradient(ellipse_at_top,_rgba(255,201,60,0.18),_transparent_55%),radial-gradient(ellipse_at_bottom_end,_rgba(155,126,217,0.16),_transparent_50%)]" />
@@ -53,14 +53,14 @@ export function HeroSection() {
         />
       </div>
 
-      <div className="shell">
+      <div className="shell w-full">
         <motion.div
           className="mx-auto max-w-4xl text-center"
           variants={heroContainer}
           initial={reduce ? false : 'hidden'}
           animate="visible"
         >
-          <motion.div variants={heroItem} className="mb-8 flex justify-center">
+          <motion.div variants={heroItem} className="mb-8 flex justify-center sm:mb-10">
             <Logo size="hero" />
           </motion.div>
 

@@ -16,9 +16,9 @@ export function Logo({ variant = 'light', compact = false, size }: LogoProps) {
 
   const sizeClass =
     size === 'nav'
-      ? 'h-10 w-auto max-w-[160px] object-contain sm:h-12'
+      ? 'h-11 w-auto max-w-[180px] object-contain'
       : size === 'hero'
-        ? 'h-28 w-auto max-w-[280px] object-contain sm:h-36 lg:h-40'
+        ? 'h-[96px] w-auto max-w-[280px] object-contain sm:h-[120px] lg:h-[140px]'
         : size === 'footer'
           ? 'h-16 w-auto max-w-[220px] object-contain sm:h-20'
           : 'h-12 w-auto max-w-[200px] object-contain sm:h-14'
