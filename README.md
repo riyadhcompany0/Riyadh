@@ -247,3 +247,5 @@ That skill recommends `motion/react` (the newer package name). This project inte
 - Canonical URL and production domain: empty/placeholder by design.
 
 No prices, testimonials, team profiles, statistics, awards, forms, emails, or extra courses are included.
+
+Deployed with Vercel.
