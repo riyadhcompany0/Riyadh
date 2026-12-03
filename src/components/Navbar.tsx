@@ -142,7 +142,7 @@ export function Navbar() {
             className="hidden min-h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-brand-coral px-4 text-sm font-bold text-brand-purple-deep transition-colors hover:bg-brand-orange lg:inline-flex xl:px-5"
           >
             <WhatsAppIcon className="h-4 w-4 shrink-0" />
-            <span>احجز حصتك</span>
+            <span>{t.nav.register}</span>
           </motion.a>
 
           <motion.button
