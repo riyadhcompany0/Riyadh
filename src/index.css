@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6.5rem;
+  }
+
+  body {
+    @apply bg-brand-cream font-sans text-lg text-brand-ink antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  #root {
+    overflow-x: clip;
+  }
+
+  html[lang='en'] body {
+    @apply font-latin;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-bold text-brand-purple;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid theme('colors.brand.orange');
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  ::selection {
+    background-color: theme('colors.brand.yellow');
+    color: theme('colors.brand.purple');
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-shell px-5 sm:px-8 lg:px-10;
+  }
+
+  .section {
+    @apply py-20 sm:py-24 lg:py-28;
+  }
+
+  .btn {
+    @apply relative inline-flex min-h-[52px] items-center justify-center gap-2.5 overflow-hidden rounded-full px-7 text-base font-bold;
+    transition-property: background-color, border-color, color, box-shadow;
+    transition-duration: 220ms;
+  }
+
+  .btn-primary {
+    @apply btn bg-brand-coral text-brand-purple-deep shadow-soft hover:bg-brand-orange hover:shadow-lift;
+  }
+
+  .btn-secondary {
+    @apply btn border-2 border-brand-purple/20 bg-white/70 text-brand-purple hover:border-brand-purple/45 hover:bg-white hover:shadow-soft;
+  }
+
+  .btn-on-dark {
+    @apply btn bg-brand-yellow text-brand-purple-deep hover:bg-brand-cream;
+  }
+}
+
+@layer utilities {
+  .dot-grid {
+    background-image: radial-gradient(rgba(73, 48, 107, 0.16) 1.2px, transparent 1.2px);
+    background-size: 22px 22px;
+  }
+
+  .dot-grid-light {
+    background-image: radial-gradient(rgba(250, 246, 239, 0.22) 1.2px, transparent 1.2px);
+    background-size: 24px 24px;
+  }
+
+  .edge-fade {
+    mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+  }
+}

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="أكاديمية العلماء الصغار">
+  <rect width="1200" height="630" fill="#FAF6EF"/>
+  <circle cx="1080" cy="90" r="210" fill="#8D6BB3" opacity="0.14"/>
+  <circle cx="90" cy="590" r="180" fill="#F5C84C" opacity="0.22"/>
+  <g transform="translate(120 150)">
+    <circle cx="0" cy="0" r="16" fill="#ED796E"/>
+    <circle cx="46" cy="26" r="12" fill="#F18B42"/>
+    <circle cx="60" cy="78" r="10" fill="#F5C84C"/>
+    <circle cx="26" cy="108" r="12" fill="#8D6BB3"/>
+    <circle cx="-18" cy="72" r="9" fill="#49306B"/>
+  </g>
+  <text x="120" y="330" font-family="Cairo, Tajawal, Arial, sans-serif" font-size="76" font-weight="800" fill="#49306B" direction="rtl">أكاديمية العلماء الصغار</text>
+  <text x="120" y="405" font-family="Cairo, Tajawal, Arial, sans-serif" font-size="40" font-weight="600" fill="#ED796E" direction="rtl">تعلّم واكتشف</text>
+  <text x="120" y="480" font-family="Cairo, Tajawal, Arial, sans-serif" font-size="30" font-weight="500" fill="#352B3D" direction="rtl">حصص أونلاين فردية للأطفال — طالب واحد مع مدرس واحد عبر Zoom</text>
+  <rect x="120" y="520" width="250" height="8" rx="4" fill="#F5C84C"/>
+</svg>
