@@ -1,4 +1,4 @@
-﻿import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 
 function segmentText(text: string): string[] {
   if (typeof Intl !== 'undefined' && 'Segmenter' in Intl) {
@@ -10,7 +10,7 @@ function segmentText(text: string): string[] {
 
 export type TypewriterHeadlineProps = {
   before: string
-  highlight: string
+  highlights: string[]
   after: string
   isRtl: boolean
   reduceMotion: boolean
@@ -20,10 +20,12 @@ export type TypewriterHeadlineProps = {
 
 const START_DELAY_MS = 300
 const CHAR_MS = 70
+const ERASE_MS = 38
+const PHRASE_PAUSE_MS = 1300
 
 export function TypewriterHeadline({
   before,
-  highlight,
+  highlights,
   after,
   isRtl,
   reduceMotion,
@@ -32,48 +34,65 @@ export function TypewriterHeadline({
 }: TypewriterHeadlineProps) {
   const parts = useMemo(() => {
     const b = segmentText(before + ' ')
-    const h = segmentText(highlight)
+    const phrases = (highlights.length > 0 ? highlights : [before]).map(segmentText)
+    const longestPhrase = phrases.reduce((longest, phrase) =>
+      phrase.length > longest.length ? phrase : longest,
+    )
     const a = segmentText(after)
-    return { b, h, a, total: b.length + h.length + a.length }
-  }, [before, highlight, after])
+    return { b, phrases, longestPhrase, a }
+  }, [before, highlights, after])
 
-  const [count, setCount] = useState(reduceMotion ? parts.total : 0)
+  const [prefixCount, setPrefixCount] = useState(reduceMotion ? parts.b.length : 0)
+  const [phraseIndex, setPhraseIndex] = useState(0)
+  const [phraseCount, setPhraseCount] = useState(
+    reduceMotion ? parts.phrases[0].length : 0,
+  )
+  const [deleting, setDeleting] = useState(false)
 
   useEffect(() => {
-    /* oxlint-disable react-hooks/set-state-in-effect */
-    if (reduceMotion) {
-      setCount(parts.total)
-      return
-    }
-    setCount(0)
-    let interval: ReturnType<typeof setInterval> | undefined
-    const start = setTimeout(() => {
-      interval = setInterval(() => {
-        setCount((c) => {
-          if (c >= parts.total) {
-            if (interval) clearInterval(interval)
-            return c
-          }
-          return c + 1
-        })
-      }, CHAR_MS)
-    }, START_DELAY_MS)
-    return () => {
-      clearTimeout(start)
-      if (interval) clearInterval(interval)
-    }
-    /* oxlint-enable react-hooks/set-state-in-effect */
-  }, [parts, isRtl, reduceMotion])
+    if (reduceMotion || prefixCount >= parts.b.length) return
+    const timeout = setTimeout(
+      () => setPrefixCount((count) => count + 1),
+      prefixCount === 0 ? START_DELAY_MS : CHAR_MS,
+    )
+    return () => clearTimeout(timeout)
+  }, [parts.b.length, prefixCount, reduceMotion])
 
-  const bLen = parts.b.length
-  const hLen = parts.h.length
-  const typedBefore = parts.b.slice(0, Math.min(count, bLen)).join('')
-  const typedHighlight = parts.h
-    .slice(0, Math.max(0, Math.min(count - bLen, hLen)))
-    .join('')
-  const typedAfter = parts.a.slice(0, Math.max(0, count - bLen - hLen)).join('')
-  const highlightDone = count >= bLen + hLen
-  const finished = count >= parts.total
+  const activePhrase = parts.phrases[phraseIndex] ?? parts.phrases[0] ?? []
+
+  useEffect(() => {
+    if (reduceMotion || prefixCount < parts.b.length) return
+    const timeout = setTimeout(() => {
+      if (deleting) {
+        if (phraseCount === 0) {
+          setPhraseIndex((index) => (index + 1) % parts.phrases.length)
+          setDeleting(false)
+        } else {
+          setPhraseCount((count) => count - 1)
+        }
+      } else if (phraseCount >= activePhrase.length) {
+        setDeleting(true)
+      } else {
+        setPhraseCount((count) => count + 1)
+      }
+    }, deleting ? ERASE_MS : phraseCount >= activePhrase.length ? PHRASE_PAUSE_MS : CHAR_MS)
+    return () => clearTimeout(timeout)
+  }, [
+    activePhrase.length,
+    deleting,
+    parts.b.length,
+    parts.phrases.length,
+    phraseCount,
+    prefixCount,
+    reduceMotion,
+  ])
+
+  const visiblePrefixCount = reduceMotion ? parts.b.length : prefixCount
+  const visiblePhraseCount = reduceMotion ? activePhrase.length : phraseCount
+  const typedBefore = parts.b.slice(0, visiblePrefixCount).join('')
+  const typedHighlight = activePhrase.slice(0, visiblePhraseCount).join('')
+  const highlightDone = visiblePhraseCount >= activePhrase.length && !deleting
+  const finished = highlightDone
 
   const highlightBar = (show: boolean) => (
     <span
@@ -92,11 +111,11 @@ export function TypewriterHeadline({
       id={id}
       className={`relative isolate text-center ${className}`}
       dir={isRtl ? 'rtl' : 'ltr'}
-      aria-label={before + ' ' + highlight + after}
+      aria-label={`${before} ${highlights[0] ?? ''}${after}`}
     >
       {/* Invisible full text reserves the final layout, so nothing shifts */}
       <span aria-hidden className="invisible block">
-        {before} <span>{highlight}</span>
+        {before} <span>{parts.longestPhrase.join('')}</span>
         {after}
       </span>
 
@@ -107,7 +126,7 @@ export function TypewriterHeadline({
           {typedHighlight}
           {highlightBar(highlightDone)}
         </span>
-        {typedAfter}
+        {parts.a.join('')}
         <span className="relative inline-block w-0 overflow-visible">
           <span
             className={`absolute top-[0.1em] h-[0.9em] w-[3px] bg-current ${

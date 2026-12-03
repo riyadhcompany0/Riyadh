@@ -2,7 +2,7 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowLeft, ArrowRight, Sparkles } from 'lucide-react'
 import { useLanguage } from '../context/useLanguage'
 import { useFinePointer } from '../hooks/useFinePointer'
-import { heroContainer, heroItem, pressSpring, floatLoop } from '../lib/motion'
+import { heroContainer, heroItem, hoverSpring, pressSpring, floatLoop } from '../lib/motion'
 import { WhatsAppButton } from '../components/WhatsAppButton'
 import { TypewriterHeadline } from '../components/TypewriterHeadline'
 
@@ -58,7 +58,7 @@ export function HeroSection() {
               id="hero-heading"
               key={lang}
               before={t.hero.heading}
-              highlight={t.hero.headingHighlight}
+              highlights={t.hero.headingHighlights}
               after={t.hero.headingAfter}
               isRtl={isRtl}
               reduceMotion={Boolean(reduce)}
@@ -104,13 +104,15 @@ export function HeroSection() {
               { value: 'Zoom', label: isRtl ? 'حصص مباشرة وتفاعلية' : 'Live interactive sessions' },
               { value: isRtl ? 'مجانية' : 'Free', label: isRtl ? 'أول حصة تجريبية' : 'First trial session' },
             ].map((item) => (
-              <div
+              <motion.div
                 key={item.label}
-                className="rounded-[24px] border border-brand-purple/8 bg-white/75 px-5 py-4 shadow-sm backdrop-blur-sm"
+                whileHover={reduce ? undefined : { y: -4, scale: 1.02 }}
+                transition={hoverSpring}
+                className="rounded-[24px] border border-brand-purple/8 bg-white/75 px-5 py-4 shadow-sm backdrop-blur-sm transition-[border-color,background-color,box-shadow] duration-300 hover:border-brand-purple/20 hover:bg-white hover:shadow-lift"
               >
                 <div className="text-2xl font-extrabold text-brand-purple">{item.value}</div>
                 <div className="mt-1 text-sm font-semibold text-brand-ink/65">{item.label}</div>
-              </div>
+              </motion.div>
             ))}
           </motion.div>
         </motion.div>

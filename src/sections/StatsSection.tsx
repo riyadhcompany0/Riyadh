@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { useLanguage } from '../context/useLanguage'
-import { revealContainer, revealItem, viewportOnce } from '../lib/motion'
+import { hoverSpring, revealContainer, revealItem, viewportOnce } from '../lib/motion'
 
 function parseStat(value: string): { target: number; suffix: string } {
   const match = value.match(/^([^\d]*)(\d+)(.*)$/)
@@ -81,7 +81,9 @@ export function StatsSection() {
             <motion.div
               key={stat.label}
               variants={revealItem}
-              className={`px-4 py-3 text-center ${index < t.stats.items.length - 1 ? 'sm:border-e sm:border-brand-cream/15' : ''}`}
+              whileHover={reduce ? undefined : { y: -3, scale: 1.02 }}
+              transition={hoverSpring}
+              className={`rounded-2xl px-4 py-3 text-center transition-colors duration-300 hover:bg-brand-cream/5 ${index < t.stats.items.length - 1 ? 'sm:border-e sm:border-brand-cream/15' : ''}`}
             >
               <CountUpStat value={stat.value} />
               <div className="mt-2 text-base font-semibold text-brand-cream/85">{stat.label}</div>

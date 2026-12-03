@@ -77,7 +77,8 @@
   .btn {
     @apply relative inline-flex min-h-[52px] items-center justify-center gap-2.5 overflow-hidden rounded-full px-7 text-base font-bold;
     transition-property: background-color, border-color, color, box-shadow;
-    transition-duration: 220ms;
+    transition-duration: 300ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .btn-primary {

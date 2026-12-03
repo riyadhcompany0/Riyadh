@@ -58,7 +58,7 @@ export interface Translation {
   hero: {
     badge: string
     heading: string
-    headingHighlight: string
+    headingHighlights: string[]
     headingAfter: string
     description: string
     primaryCta: string
@@ -190,7 +190,7 @@ const ar: Translation = {
   hero: {
     badge: 'حصص أونلاين فردية للأطفال عبر Zoom',
     heading: 'خلّي طفلك يتعلّم ويكتشف عالمه',
-    headingHighlight: 'بثقة!',
+    headingHighlights: ['بثقة!', 'بفضول!', 'وبإبداع!'],
     headingAfter: '',
     description:
       'في أكاديمية العلماء الصغار، نقدّم حصصًا خاصة فردية: طفل واحد مع مدرس واحد، في جو هادئ وداعم يناسب مستوى طفلك وسرعته.',
@@ -460,7 +460,7 @@ const en: Translation = {
   hero: {
     badge: 'Private one-on-one online lessons via Zoom',
     heading: 'Help Your Child Learn, Grow, and Discover with',
-    headingHighlight: 'Confidence!',
+    headingHighlights: ['Confidence!', 'Curiosity!', 'Creativity!'],
     headingAfter: '',
     description:
       'At Little Scientists Academy, we offer private one-on-one sessions: one student with one teacher, in a calm and supportive space that fits your child’s level and pace.',
