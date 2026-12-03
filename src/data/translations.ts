@@ -120,16 +120,13 @@ export interface Translation {
     phonePlaceholder: string
     levelsLabel: string
     subjectsLabel: string
+    whatsappMessageTitle: string
     submit: string
     submitting: string
-    successTitle: string
-    successMessage: string
-    sendAnother: string
     required: string
     invalidPhone: string
     selectAtLeastOne: string
     levels: string[]
-    formError: string
   }
   contact: {
     heading: string
@@ -381,23 +378,20 @@ const ar: Translation = {
   },
   registration: {
     heading: 'سجّل الآن واحجز الحصة التجريبية المجانية',
-    description: 'اترك بياناتك وسنتواصل معك قريبًا لتحديد الموعد المناسب لطفلك.',
+    description: 'بعد إرسال النموذج، سيفتح واتساب برسالة جاهزة ببياناتك. راجعها واضغط إرسال لتأكيد الطلب.',
     nameLabel: 'الاسم',
     namePlaceholder: 'اكتب اسم ولي الأمر',
     phoneLabel: 'رقم الموبايل',
     phonePlaceholder: 'مثال: 01012345678',
     levelsLabel: 'المرحلة الدراسية',
     subjectsLabel: 'المواد',
-    submit: 'إرسال الطلب',
-    submitting: 'جارٍ الإرسال...',
-    successTitle: 'تم استلام طلبك بنجاح!',
-    successMessage: 'شكرًا لك! سنتواصل معك قريبًا لتحديد موعد الحصة التجريبية المجانية.',
-    sendAnother: 'إرسال طلب آخر',
+    whatsappMessageTitle: 'طلب حصة تجريبية مجانية',
+    submit: 'المتابعة إلى واتساب',
+    submitting: 'جارٍ التحضير...',
     required: 'هذا الحقل مطلوب',
     invalidPhone: 'من فضلك أدخل رقم موبايل مصري صحيح (مثال: 01012345678)',
     selectAtLeastOne: 'من فضلك اختر خيارًا واحدًا على الأقل',
     levels: ['الروضة', 'الصف الأول', 'الصف الثاني', 'الصف الثالث', 'الصف الرابع', 'الصف الخامس', 'الصف السادس'],
-    formError: 'حدث خطأ أثناء الإرسال. يمكنك المحاولة مرة أخرى أو التواصل معنا عبر واتساب.',
   },
   contact: {
     heading: 'جاهزون نبدأ رحلة التعلم؟',
@@ -651,23 +645,20 @@ const en: Translation = {
   },
   registration: {
     heading: 'Register Now and Book the Free Trial Session',
-    description: 'Leave your details and we’ll call you soon to schedule the right time for your child.',
+    description: 'After submitting, WhatsApp opens with your details prefilled. Review the message and tap Send to submit your request.',
     nameLabel: 'Name',
     namePlaceholder: 'Parent/guardian name',
     phoneLabel: 'Mobile Number',
     phonePlaceholder: 'e.g. 01012345678',
     levelsLabel: 'School Level',
     subjectsLabel: 'Subjects',
-    submit: 'Send Request',
-    submitting: 'Sending...',
-    successTitle: 'Request Received!',
-    successMessage: 'Thank you! We’ll call you soon to schedule your free trial session.',
-    sendAnother: 'Send another request',
+    whatsappMessageTitle: 'Free trial session request',
+    submit: 'Continue to WhatsApp',
+    submitting: 'Preparing...',
     required: 'This field is required',
     invalidPhone: 'Please enter a valid Egyptian mobile number (e.g. 01012345678)',
     selectAtLeastOne: 'Please select at least one option',
     levels: ['Kindergarten', 'Grade 1', 'Grade 2', 'Grade 3', 'Grade 4', 'Grade 5', 'Grade 6'],
-    formError: 'Something went wrong. Please try again or contact us on WhatsApp.',
   },
   contact: {
     heading: 'Ready to Start the Learning Journey?',

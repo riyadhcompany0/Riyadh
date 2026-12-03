@@ -1,9 +1,9 @@
 import { useState, type FormEvent } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
-import { CheckCircle2, Send } from 'lucide-react'
-import { siteConfig } from '../config/siteConfig'
+import { Send } from 'lucide-react'
+import { getWhatsAppUrl } from '../config/siteConfig'
 import { useLanguage } from '../context/useLanguage'
-import { getSupabaseClient, isSupabaseConfigured } from '../lib/supabase'
+import { getSupabaseClient } from '../lib/supabase'
 import { SectionHeading } from '../components/SectionHeading'
 import { revealContainer, revealItem, viewportOnce } from '../lib/motion'
 
@@ -13,7 +13,7 @@ function isValidEgyptianMobile(phone: string): boolean {
 }
 
 export function RegistrationSection() {
-  const { t } = useLanguage()
+  const { t, isRtl } = useLanguage()
   const reduce = useReducedMotion()
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
@@ -21,8 +21,6 @@ export function RegistrationSection() {
   const [subjects, setSubjects] = useState<string[]>([])
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [submitting, setSubmitting] = useState(false)
-  const [submitted, setSubmitted] = useState(false)
-  const [formError, setFormError] = useState('')
 
   const subjectOptions = Object.values(t.courses.items).map((c) => c.name)
 
@@ -43,28 +41,24 @@ export function RegistrationSection() {
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
-    setFormError('')
     if (!validate()) return
 
     const trimmedName = name.trim()
     const trimmedPhone = phone.trim()
     const message = [
-      'طلب حصة تجريبية مجانية',
-      `الاسم: ${trimmedName}`,
-      `رقم الموبايل: ${trimmedPhone}`,
-      `المرحلة الدراسية: ${levels.join('، ')}`,
-      `المواد: ${subjects.join('، ')}`,
+      t.registration.whatsappMessageTitle,
+      `${t.registration.nameLabel}: ${trimmedName}`,
+      `${t.registration.phoneLabel}: ${trimmedPhone}`,
+      `${t.registration.levelsLabel}: ${levels.join(isRtl ? '، ' : ', ')}`,
+      `${t.registration.subjectsLabel}: ${subjects.join(isRtl ? '، ' : ', ')}`,
     ].join('\n')
 
-    const whatsappUrl = `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(message)}`
-    window.open(whatsappUrl, '_blank', 'noopener,noreferrer')
-
     setSubmitting(true)
-    try {
-      const supabase = getSupabaseClient()
-      if (!supabase) {
-        console.warn('Supabase is not configured. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY to save leads.')
-      } else {
+    const supabase = getSupabaseClient()
+    if (!supabase) {
+      console.warn('Supabase is not configured. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY to save leads.')
+    } else {
+      try {
         const { error } = await supabase.from('leads').insert({
           name: trimmedName,
           phone: trimmedPhone,
@@ -72,25 +66,11 @@ export function RegistrationSection() {
           subjects,
         })
         if (error) throw error
+      } catch (err) {
+        console.error('Lead database save failed; continuing to WhatsApp.', err)
       }
-      setSubmitted(true)
-    } catch (err) {
-      console.error('Lead submission failed', err)
-      // WhatsApp already opened; show success to avoid losing the lead.
-      setSubmitted(true)
-    } finally {
-      setSubmitting(false)
     }
-  }
-
-  const reset = () => {
-    setName('')
-    setPhone('')
-    setLevels([])
-    setSubjects([])
-    setErrors({})
-    setFormError('')
-    setSubmitted(false)
+    window.location.assign(getWhatsAppUrl(message))
   }
 
   return (
@@ -111,26 +91,7 @@ export function RegistrationSection() {
           whileInView={reduce ? undefined : 'visible'}
           viewport={viewportOnce}
         >
-          {submitted ? (
-            <motion.div variants={revealItem} className="py-8 text-center">
-              <span className="mx-auto inline-flex h-16 w-16 items-center justify-center rounded-full bg-brand-yellow/25 text-brand-orange">
-                <CheckCircle2 className="h-9 w-9" aria-hidden="true" />
-              </span>
-              <h3 className="mt-5 text-2xl font-extrabold text-brand-purple">{t.registration.successTitle}</h3>
-              <p className="mx-auto mt-3 max-w-xl text-lg leading-relaxed text-brand-ink/75">
-                {t.registration.successMessage}
-              </p>
-              {!isSupabaseConfigured() ? (
-                <p className="mx-auto mt-4 max-w-xl rounded-2xl bg-brand-yellow/15 px-4 py-3 text-sm font-semibold text-brand-purple/80">
-                  Dev note: Supabase keys are not set, so this lead was not saved to a database.
-                </p>
-              ) : null}
-              <button type="button" onClick={reset} className="btn-secondary mt-8">
-                {t.registration.sendAnother}
-              </button>
-            </motion.div>
-          ) : (
-            <motion.form variants={revealItem} onSubmit={handleSubmit} noValidate className="space-y-6">
+          <motion.form variants={revealItem} onSubmit={handleSubmit} noValidate className="space-y-6">
               <div>
                 <label htmlFor="lead-name" className="mb-2 block text-sm font-bold text-brand-purple">
                   {t.registration.nameLabel} <span className="text-brand-coral">*</span>
@@ -233,12 +194,6 @@ export function RegistrationSection() {
                 {errors.subjects ? <p className="mt-2 text-sm font-semibold text-brand-coral">{errors.subjects}</p> : null}
               </fieldset>
 
-              {formError ? (
-                <div className="rounded-2xl bg-brand-coral/10 px-4 py-3 text-sm font-semibold text-brand-coral">
-                  {formError}
-                </div>
-              ) : null}
-
               <motion.button
                 type="submit"
                 disabled={submitting}
@@ -249,8 +204,7 @@ export function RegistrationSection() {
                 <Send className="h-4 w-4" aria-hidden="true" />
                 {submitting ? t.registration.submitting : t.registration.submit}
               </motion.button>
-            </motion.form>
-          )}
+          </motion.form>
         </motion.div>
       </div>
     </section>
