@@ -31,7 +31,7 @@ export function Footer() {
         viewport={viewportOnce}
       >
         <motion.div variants={revealItem} className="md:col-span-5">
-          <Logo variant="dark" />
+          <Logo variant="dark" size="footer" />
           <p className="mt-5 max-w-sm text-lg leading-relaxed text-brand-cream/75">
             {t.footer.description}
           </p>

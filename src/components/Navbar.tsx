@@ -88,7 +88,7 @@ export function Navbar() {
           whileTap={reduce ? undefined : { scale: 0.985 }}
           transition={pressSpring}
         >
-          <Logo compact />
+          <Logo size="nav" />
         </motion.a>
 
         <nav aria-label={t.a11y.mainNav} className="hidden xl:block">

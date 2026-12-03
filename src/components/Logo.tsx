@@ -5,20 +5,30 @@ import { useLanguage } from '../context/useLanguage'
 interface LogoProps {
   variant?: 'light' | 'dark'
   compact?: boolean
+  size?: 'nav' | 'hero' | 'footer'
 }
 
-export function Logo({ variant = 'light', compact = false }: LogoProps) {
+export function Logo({ variant = 'light', compact = false, size }: LogoProps) {
   const { t } = useLanguage()
   const [imageFailed, setImageFailed] = useState(false)
   const isDark = variant === 'dark'
   const imageSource = isDark ? assets.logoOnDark ?? assets.logo : assets.logo
+
+  const sizeClass =
+    size === 'nav'
+      ? 'h-10 w-auto max-w-[160px] object-contain sm:h-12'
+      : size === 'hero'
+        ? 'h-28 w-auto max-w-[280px] object-contain sm:h-36 lg:h-40'
+        : size === 'footer'
+          ? 'h-16 w-auto max-w-[220px] object-contain sm:h-20'
+          : 'h-12 w-auto max-w-[200px] object-contain sm:h-14'
 
   if (imageSource && !imageFailed) {
     return (
       <img
         src={imageSource}
         alt={t.a11y.logoAlt}
-        className="h-12 w-auto max-w-[200px] object-contain sm:h-14"
+        className={sizeClass}
         onError={() => setImageFailed(true)}
       />
     )

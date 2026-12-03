@@ -9,8 +9,8 @@ import type { VideoId } from '../data/videos'
  * the value below (keep it `null` to show the designed placeholder).
  */
 export const assets = {
-  logo: null as string | null,
-  logoOnDark: null as string | null,
+  logo: '/assets/logo/academy-logo.png' as string | null,
+  logoOnDark: '/assets/logo/academy-logo.png' as string | null,
   hero: null as string | null,
   about: null as string | null,
   courses: {
