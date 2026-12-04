@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# Replace YOUR-DOMAIN.com with the production domain before publishing.
-Sitemap: https://YOUR-DOMAIN.com/sitemap.xml
+Sitemap: https://riyadh-courses.vercel.app/sitemap.xml

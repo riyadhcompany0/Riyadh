@@ -57,12 +57,13 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       ? new URL(assets.ogImage, siteConfig.siteUrl).href
       : assets.ogImage
     setMeta('meta[property="og:image"]', ogImage)
+    if (siteConfig.siteUrl) setMeta('meta[property="og:url"]', `${siteConfig.siteUrl}/`)
     setMeta('meta[name="twitter:image"]', ogImage)
 
     const canonical = document.querySelector<HTMLLinkElement>('#canonical-link')
     if (canonical) {
       if (siteConfig.siteUrl) {
-        canonical.href = siteConfig.siteUrl
+        canonical.href = `${siteConfig.siteUrl}/`
       } else {
         canonical.removeAttribute('href')
       }

@@ -7,7 +7,7 @@
  */
 export const siteConfig = {
   whatsappNumber: '201044905551',
-  siteUrl: '',
+  siteUrl: 'https://riyadh-courses.vercel.app',
   facebookUrl: 'https://www.facebook.com/share/1EMPsXrHDL/?mibextid=wwXIfr',
   instagramUrl: 'https://www.instagram.com/young_scientists1',
 } as const
