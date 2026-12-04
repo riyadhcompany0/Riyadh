@@ -35,5 +35,5 @@ export const assets = {
     session: sessionVideo,
     private: privateVideo,
   } satisfies Record<VideoId, string>,
-  ogImage: '/assets/hero/og-cover.svg',
+  ogImage: '/assets/hero/og-cover.png',
 }
