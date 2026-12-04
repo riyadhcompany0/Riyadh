@@ -9,6 +9,7 @@ export const siteConfig = {
   whatsappNumber: '201044905551',
   siteUrl: '',
   facebookUrl: 'https://www.facebook.com/share/1EMPsXrHDL/?mibextid=wwXIfr',
+  instagramUrl: 'https://www.instagram.com/young_scientists1',
 } as const
 
 export const WHATSAPP_NUMBER = siteConfig.whatsappNumber

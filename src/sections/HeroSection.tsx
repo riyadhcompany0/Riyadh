@@ -5,6 +5,7 @@ import { useFinePointer } from '../hooks/useFinePointer'
 import { heroContainer, heroItem, hoverSpring, pressSpring, floatLoop } from '../lib/motion'
 import { WhatsAppButton } from '../components/WhatsAppButton'
 import { TypewriterHeadline } from '../components/TypewriterHeadline'
+import { Logo } from '../components/Logo'
 
 export function HeroSection() {
   const { t, isRtl, lang } = useLanguage()
@@ -53,7 +54,11 @@ export function HeroSection() {
             {t.hero.badge}
           </motion.span>
 
-          <motion.div variants={heroItem} className="mt-6 w-full">
+          <motion.div variants={heroItem} className="mt-5">
+            <Logo size="hero" />
+          </motion.div>
+
+          <motion.div variants={heroItem} className="mt-8 w-full">
             <TypewriterHeadline
               id="hero-heading"
               key={lang}

@@ -45,6 +45,7 @@ export interface Translation {
     playVideo: string
     closeVideo: string
     facebook: string
+    instagram: string
   }
   nav: {
     home: string
@@ -75,11 +76,6 @@ export interface Translation {
     description: string
     cards: Array<{ title: string; description: string }>
   }
-  awards: {
-    heading: string
-    description: string
-    items: Array<{ title: string; description: string }>
-  }
   stats: {
     items: Array<{ value: string; label: string }>
   }
@@ -103,7 +99,6 @@ export interface Translation {
   videos: {
     heading: string
     description: string
-    comingSoon: string
     items: Record<VideoId, VideoCopy>
   }
   faq: {
@@ -118,6 +113,11 @@ export interface Translation {
     namePlaceholder: string
     phoneLabel: string
     phonePlaceholder: string
+    phoneCountryLabel: string
+    phoneCountries: Array<{ code: string; label: string }>
+    preferredDayLabel: string
+    preferredDayPlaceholder: string
+    days: string[]
     levelsLabel: string
     subjectsLabel: string
     whatsappMessageTitle: string
@@ -138,6 +138,7 @@ export interface Translation {
     quickLinks: string
     follow: string
     facebook: string
+    instagram: string
     copyright: string
   }
   whatsapp: {
@@ -174,6 +175,7 @@ const ar: Translation = {
     playVideo: 'تشغيل الفيديو',
     closeVideo: 'إغلاق الفيديو',
     facebook: 'صفحة الأكاديمية على فيسبوك',
+    instagram: 'صفحة الأكاديمية على إنستغرام',
   },
   nav: {
     home: 'الرئيسية',
@@ -187,7 +189,7 @@ const ar: Translation = {
   hero: {
     badge: 'حصص أونلاين فردية للأطفال عبر Zoom',
     heading: 'خلّي طفلك يتعلّم ويكتشف عالمه',
-    headingHighlights: ['بثقة!', 'بفضول!', 'وبإبداع!'],
+    headingHighlights: ['بثقة'],
     headingAfter: '',
     description:
       'في أكاديمية العلماء الصغار، نقدّم حصصًا خاصة فردية: طفل واحد مع مدرس واحد، في جو هادئ وداعم يناسب مستوى طفلك وسرعته.',
@@ -227,15 +229,6 @@ const ar: Translation = {
       },
     ],
   },
-  awards: {
-    heading: 'جوائز واعتمادات',
-    description: 'مساحة مخصصة لعرض الجوائز والاعتمادات التي حصلت عليها الأكاديمية.',
-    items: [
-      { title: 'جائزة قادمة', description: 'سيتم إضافة تفاصيل الجائزة قريبًا.' },
-      { title: 'اعتماد قادم', description: 'سيتم إضافة الاعتماد هنا عند توفره.' },
-      { title: 'شهادة تقدير', description: 'مكان مخصص لشهادات التقدير والإنجازات.' },
-    ],
-  },
   stats: {
     items: [
       { value: '+100', label: 'طالب سعيد' },
@@ -261,7 +254,7 @@ const ar: Translation = {
         description: 'تقوية القراءة والكتابة والفهم بأسلوب مناسب لمستوى طفلك.',
       },
       ucmas: {
-        name: 'يوسماس',
+        name: 'UCMAS',
         description: 'تنمية مهارات الحساب الذهني والتركيز وسرعة البديهة بطريقة ممتعة.',
       },
       math: {
@@ -328,8 +321,7 @@ const ar: Translation = {
   },
   videos: {
     heading: 'شاهد عالم العلماء الصغار',
-    description: 'فيديوهات تعريفية قصيرة — سيتم إضافة الفيديوهات الحقيقية قريبًا.',
-    comingSoon: 'الفيديو قريبًا',
+    description: 'تعرف على الأكاديمية، وشاهد كيف تسير الحصة وما يميز التعلم الفردي.',
     items: {
       tour: {
         title: 'تعرف على الأكاديمية',
@@ -382,16 +374,39 @@ const ar: Translation = {
     nameLabel: 'الاسم',
     namePlaceholder: 'اكتب اسم ولي الأمر',
     phoneLabel: 'رقم الموبايل',
-    phonePlaceholder: 'مثال: 01012345678',
+    phonePlaceholder: 'أدخل الرقم دون رمز الدولة',
+    phoneCountryLabel: 'رمز الدولة',
+    phoneCountries: [
+      { code: '966', label: 'السعودية (+966)' },
+      { code: '20', label: 'مصر (+20)' },
+      { code: '971', label: 'الإمارات (+971)' },
+    ],
+    preferredDayLabel: 'اليوم المفضل للحصة التجريبية',
+    preferredDayPlaceholder: 'اختر اليوم المفضل',
+    days: ['السبت', 'الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'],
     levelsLabel: 'المرحلة الدراسية',
     subjectsLabel: 'المواد',
     whatsappMessageTitle: 'طلب حصة تجريبية مجانية',
     submit: 'المتابعة إلى واتساب',
     submitting: 'جارٍ التحضير...',
     required: 'هذا الحقل مطلوب',
-    invalidPhone: 'من فضلك أدخل رقم موبايل مصري صحيح (مثال: 01012345678)',
+    invalidPhone: 'أدخل أرقامًا فقط بطول صحيح لرمز الدولة المختار (من دون رمز الدولة).',
     selectAtLeastOne: 'من فضلك اختر خيارًا واحدًا على الأقل',
-    levels: ['الروضة', 'الصف الأول', 'الصف الثاني', 'الصف الثالث', 'الصف الرابع', 'الصف الخامس', 'الصف السادس'],
+    levels: [
+      'رياض الأطفال',
+      'الصف الأول',
+      'الصف الثاني',
+      'الصف الثالث',
+      'الصف الرابع',
+      'الصف الخامس',
+      'الصف السادس',
+      'الأول المتوسط',
+      'الثاني المتوسط',
+      'الثالث المتوسط',
+      'الأول الثانوي',
+      'الثاني الثانوي',
+      'الثالث الثانوي',
+    ],
   },
   contact: {
     heading: 'جاهزون نبدأ رحلة التعلم؟',
@@ -403,6 +418,7 @@ const ar: Translation = {
     quickLinks: 'روابط سريعة',
     follow: 'تابعنا',
     facebook: 'فيسبوك',
+    instagram: 'إنستغرام',
     copyright: '© {year} أكاديمية العلماء الصغار. جميع الحقوق محفوظة.',
   },
   whatsapp: {
@@ -441,6 +457,7 @@ const en: Translation = {
     playVideo: 'Play video',
     closeVideo: 'Close video',
     facebook: 'Little Scientists Academy on Facebook',
+    instagram: 'Little Scientists Academy on Instagram',
   },
   nav: {
     home: 'Home',
@@ -454,7 +471,7 @@ const en: Translation = {
   hero: {
     badge: 'Private one-on-one online lessons via Zoom',
     heading: 'Help Your Child Learn, Grow, and Discover with',
-    headingHighlights: ['Confidence!', 'Curiosity!', 'Creativity!'],
+    headingHighlights: ['Confidence!'],
     headingAfter: '',
     description:
       'At Little Scientists Academy, we offer private one-on-one sessions: one student with one teacher, in a calm and supportive space that fits your child’s level and pace.',
@@ -492,15 +509,6 @@ const en: Translation = {
         title: 'Progress Updates for Parents',
         description: 'We keep parents informed about their child’s progress and next steps.',
       },
-    ],
-  },
-  awards: {
-    heading: 'Awards & Accreditations',
-    description: 'A space to showcase awards and accreditations — real ones coming soon.',
-    items: [
-      { title: 'Upcoming Award', description: 'Award details will be added here soon.' },
-      { title: 'Upcoming Accreditation', description: 'Accreditation details will be added here.' },
-      { title: 'Certificate of Recognition', description: 'A place for certificates and achievements.' },
     ],
   },
   stats: {
@@ -595,8 +603,7 @@ const en: Translation = {
   },
   videos: {
     heading: 'See Little Scientists in Action',
-    description: 'Short intro videos — real videos coming soon.',
-    comingSoon: 'Video coming soon',
+    description: 'Meet the academy and see how one-to-one lessons help children learn.',
     items: {
       tour: {
         title: 'Meet the Academy',
@@ -649,16 +656,39 @@ const en: Translation = {
     nameLabel: 'Name',
     namePlaceholder: 'Parent/guardian name',
     phoneLabel: 'Mobile Number',
-    phonePlaceholder: 'e.g. 01012345678',
+    phonePlaceholder: 'Enter the number without the country code',
+    phoneCountryLabel: 'Country code',
+    phoneCountries: [
+      { code: '966', label: 'Saudi Arabia (+966)' },
+      { code: '20', label: 'Egypt (+20)' },
+      { code: '971', label: 'United Arab Emirates (+971)' },
+    ],
+    preferredDayLabel: 'Preferred day for the trial session',
+    preferredDayPlaceholder: 'Choose a preferred day',
+    days: ['Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
     levelsLabel: 'School Level',
     subjectsLabel: 'Subjects',
     whatsappMessageTitle: 'Free trial session request',
     submit: 'Continue to WhatsApp',
     submitting: 'Preparing...',
     required: 'This field is required',
-    invalidPhone: 'Please enter a valid Egyptian mobile number (e.g. 01012345678)',
+    invalidPhone: 'Enter digits only, using a valid length and format for the selected country code.',
     selectAtLeastOne: 'Please select at least one option',
-    levels: ['Kindergarten', 'Grade 1', 'Grade 2', 'Grade 3', 'Grade 4', 'Grade 5', 'Grade 6'],
+    levels: [
+      'Kindergarten',
+      'Grade 1',
+      'Grade 2',
+      'Grade 3',
+      'Grade 4',
+      'Grade 5',
+      'Grade 6',
+      'First Intermediate',
+      'Second Intermediate',
+      'Third Intermediate',
+      'First Secondary',
+      'Second Secondary',
+      'Third Secondary',
+    ],
   },
   contact: {
     heading: 'Ready to Start the Learning Journey?',
@@ -670,6 +700,7 @@ const en: Translation = {
     quickLinks: 'Quick Links',
     follow: 'Follow Us',
     facebook: 'Facebook',
+    instagram: 'Instagram',
     copyright: '© {year} Little Scientists Academy. All rights reserved.',
   },
   whatsapp: {

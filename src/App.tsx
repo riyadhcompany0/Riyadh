@@ -6,16 +6,15 @@ import { Footer } from './components/Footer'
 import { FloatingWhatsApp } from './components/FloatingWhatsApp'
 import { ScrollProgress } from './components/ScrollProgress'
 import { HeroSection } from './sections/HeroSection'
+import { RegistrationSection } from './sections/RegistrationSection'
 import { AboutSection } from './sections/AboutSection'
 import { WhySection } from './sections/WhySection'
-import { AwardsSection } from './sections/AwardsSection'
 import { StatsSection } from './sections/StatsSection'
 import { CoursesSection } from './sections/CoursesSection'
 import { LearningMethodSection } from './sections/LearningMethodSection'
 import { TestimonialsSection } from './sections/TestimonialsSection'
 import { VideosSection } from './sections/VideosSection'
 import { FaqSection } from './sections/FaqSection'
-import { RegistrationSection } from './sections/RegistrationSection'
 import { ContactSection } from './sections/ContactSection'
 
 function Website() {
@@ -35,16 +34,15 @@ function Website() {
 
       <main id="main" tabIndex={-1}>
         <HeroSection />
+        <RegistrationSection />
         <AboutSection />
         <WhySection />
-        <AwardsSection />
         <StatsSection />
         <CoursesSection />
         <LearningMethodSection />
         <TestimonialsSection />
         <VideosSection />
         <FaqSection />
-        <RegistrationSection />
         <ContactSection />
       </main>
 

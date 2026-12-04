@@ -20,8 +20,6 @@ export type TypewriterHeadlineProps = {
 
 const START_DELAY_MS = 300
 const CHAR_MS = 70
-const ERASE_MS = 38
-const PHRASE_PAUSE_MS = 1300
 
 export function TypewriterHeadline({
   before,
@@ -34,20 +32,15 @@ export function TypewriterHeadline({
 }: TypewriterHeadlineProps) {
   const parts = useMemo(() => {
     const b = segmentText(before + ' ')
-    const phrases = (highlights.length > 0 ? highlights : [before]).map(segmentText)
-    const longestPhrase = phrases.reduce((longest, phrase) =>
-      phrase.length > longest.length ? phrase : longest,
-    )
+    const phrase = segmentText(highlights[0] ?? before)
     const a = segmentText(after)
-    return { b, phrases, longestPhrase, a }
+    return { b, phrase, a }
   }, [before, highlights, after])
 
   const [prefixCount, setPrefixCount] = useState(reduceMotion ? parts.b.length : 0)
-  const [phraseIndex, setPhraseIndex] = useState(0)
   const [phraseCount, setPhraseCount] = useState(
-    reduceMotion ? parts.phrases[0].length : 0,
+    reduceMotion ? parts.phrase.length : 0,
   )
-  const [deleting, setDeleting] = useState(false)
 
   useEffect(() => {
     if (reduceMotion || prefixCount >= parts.b.length) return
@@ -58,41 +51,19 @@ export function TypewriterHeadline({
     return () => clearTimeout(timeout)
   }, [parts.b.length, prefixCount, reduceMotion])
 
-  const activePhrase = parts.phrases[phraseIndex] ?? parts.phrases[0] ?? []
-
   useEffect(() => {
     if (reduceMotion || prefixCount < parts.b.length) return
-    const timeout = setTimeout(() => {
-      if (deleting) {
-        if (phraseCount === 0) {
-          setPhraseIndex((index) => (index + 1) % parts.phrases.length)
-          setDeleting(false)
-        } else {
-          setPhraseCount((count) => count - 1)
-        }
-      } else if (phraseCount >= activePhrase.length) {
-        setDeleting(true)
-      } else {
-        setPhraseCount((count) => count + 1)
-      }
-    }, deleting ? ERASE_MS : phraseCount >= activePhrase.length ? PHRASE_PAUSE_MS : CHAR_MS)
+    if (phraseCount >= parts.phrase.length) return
+    const timeout = setTimeout(() => setPhraseCount((count) => count + 1), CHAR_MS)
     return () => clearTimeout(timeout)
-  }, [
-    activePhrase.length,
-    deleting,
-    parts.b.length,
-    parts.phrases.length,
-    phraseCount,
-    prefixCount,
-    reduceMotion,
-  ])
+  }, [parts.b.length, parts.phrase.length, phraseCount, prefixCount, reduceMotion])
 
   const visiblePrefixCount = reduceMotion ? parts.b.length : prefixCount
-  const visiblePhraseCount = reduceMotion ? activePhrase.length : phraseCount
+  const visiblePhraseCount = reduceMotion ? parts.phrase.length : phraseCount
   const typedBefore = parts.b.slice(0, visiblePrefixCount).join('')
-  const typedHighlight = activePhrase.slice(0, visiblePhraseCount).join('')
-  const highlightDone = visiblePhraseCount >= activePhrase.length && !deleting
-  const finished = highlightDone
+  const typedHighlight = parts.phrase.slice(0, visiblePhraseCount).join('')
+  const highlightDone = visiblePhraseCount >= parts.phrase.length
+  const finished = visiblePrefixCount >= parts.b.length && highlightDone
 
   const highlightBar = (show: boolean) => (
     <span
@@ -115,8 +86,7 @@ export function TypewriterHeadline({
     >
       {/* Invisible full text reserves the final layout, so nothing shifts */}
       <span aria-hidden className="invisible block">
-        {before} <span>{parts.longestPhrase.join('')}</span>
-        {after}
+        {before} <span>{parts.phrase.join('')}</span>{after}
       </span>
 
       {/* Visible typed text overlays the placeholder */}
@@ -129,8 +99,8 @@ export function TypewriterHeadline({
         {parts.a.join('')}
         <span className="relative inline-block w-0 overflow-visible">
           <span
-            className={`absolute top-[0.1em] h-[0.9em] w-[3px] bg-current ${
-              finished ? 'animate-pulse' : ''
+            className={`absolute top-[0.1em] h-[0.9em] w-[3px] bg-current transition-opacity duration-500 ${
+              finished ? 'opacity-0' : 'opacity-100'
             }`}
             style={{ insetInlineStart: '0.05em' }}
           />

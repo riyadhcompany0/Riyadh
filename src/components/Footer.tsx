@@ -3,6 +3,7 @@ import { siteConfig } from '../config/siteConfig'
 import { useLanguage } from '../context/useLanguage'
 import { revealContainer, revealItem, viewportOnce } from '../lib/motion'
 import { FacebookIcon } from './FacebookIcon'
+import { InstagramIcon } from './InstagramIcon'
 import { Logo } from './Logo'
 import { WhatsAppButton } from './WhatsAppButton'
 
@@ -59,18 +60,32 @@ export function Footer() {
 
         <motion.div variants={revealItem} className="md:col-span-4">
           <h2 className="text-sm font-extrabold text-brand-yellow">{t.footer.follow}</h2>
-          <motion.a
-            href={siteConfig.facebookUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={t.a11y.facebook}
-            whileHover={reduce ? undefined : { y: -2 }}
-            transition={{ type: 'spring', stiffness: 360, damping: 26 }}
-            className="group mt-4 inline-flex min-h-11 items-center gap-2.5 rounded-full border border-brand-cream/20 px-5 text-base font-semibold text-brand-cream/85 transition-colors hover:border-brand-cream/50 hover:text-brand-cream"
-          >
-            <FacebookIcon className="h-5 w-5 transition-transform duration-200 group-hover:scale-110" />
-            {t.footer.facebook}
-          </motion.a>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <motion.a
+              href={siteConfig.facebookUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={t.a11y.facebook}
+              whileHover={reduce ? undefined : { y: -2 }}
+              transition={{ type: 'spring', stiffness: 360, damping: 26 }}
+              className="group inline-flex min-h-11 items-center gap-2.5 rounded-full border border-brand-cream/20 px-4 text-base font-semibold text-brand-cream/85 transition-colors hover:border-brand-cream/50 hover:text-brand-cream"
+            >
+              <FacebookIcon className="h-5 w-5 transition-transform duration-200 group-hover:scale-110" />
+              {t.footer.facebook}
+            </motion.a>
+            <motion.a
+              href={siteConfig.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={t.a11y.instagram}
+              whileHover={reduce ? undefined : { y: -2 }}
+              transition={{ type: 'spring', stiffness: 360, damping: 26 }}
+              className="group inline-flex min-h-11 items-center gap-2.5 rounded-full border border-brand-cream/20 px-4 text-base font-semibold text-brand-cream/85 transition-colors hover:border-brand-cream/50 hover:text-brand-cream"
+            >
+              <InstagramIcon className="h-5 w-5 transition-transform duration-200 group-hover:scale-110" />
+              {t.footer.instagram}
+            </motion.a>
+          </div>
 
           <div className="mt-6">
             <WhatsAppButton variant="onDark" message={t.whatsapp.general} className="min-h-12 px-5 text-sm">

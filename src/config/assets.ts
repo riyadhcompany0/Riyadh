@@ -1,12 +1,13 @@
 import type { CourseId } from '../data/courses'
 import type { VideoId } from '../data/videos'
+import tourVideo from '../videos/about the academy.mp4'
+import sessionVideo from '../videos/how the session works.mp4'
+import privateVideo from '../videos/why one teacher for one child.mp4'
 
 /**
  * Central asset mapping.
  *
- * Every image/video path used by the website is defined here. To publish a real
- * asset, copy the file into the matching folder under `public/assets/` and set
- * the value below (keep it `null` to show the designed placeholder).
+ * Public image/poster paths and imported video sources used by the website.
  */
 export const assets = {
   logo: '/assets/logo/academy-logo.png' as string | null,
@@ -25,14 +26,14 @@ export const assets = {
     studies: null,
   } satisfies Record<CourseId, string | null>,
   videoThumbnails: {
-    tour: null,
-    session: null,
-    private: null,
-  } satisfies Record<VideoId, string | null>,
+    tour: '/assets/videos/tour.jpg',
+    session: '/assets/videos/session.jpg',
+    private: '/assets/videos/private.jpg',
+  } satisfies Record<VideoId, string>,
   videoSources: {
-    tour: null,
-    session: null,
-    private: null,
-  } satisfies Record<VideoId, string | null>,
+    tour: tourVideo,
+    session: sessionVideo,
+    private: privateVideo,
+  } satisfies Record<VideoId, string>,
   ogImage: '/assets/hero/og-cover.svg',
 }

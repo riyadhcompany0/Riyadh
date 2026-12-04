@@ -1,5 +1,8 @@
 import { motion, useReducedMotion } from 'framer-motion'
+import { siteConfig } from '../config/siteConfig'
 import { useLanguage } from '../context/useLanguage'
+import { FacebookIcon } from '../components/FacebookIcon'
+import { InstagramIcon } from '../components/InstagramIcon'
 import { WhatsAppButton } from '../components/WhatsAppButton'
 import { revealContainer, revealItem, viewportOnce } from '../lib/motion'
 
@@ -32,6 +35,26 @@ export function ContactSection() {
               {t.contact.cta}
             </WhatsAppButton>
           </motion.div>
+          <div className="relative mt-6 flex justify-center gap-3">
+            <a
+              href={siteConfig.facebookUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={t.a11y.facebook}
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-brand-cream/30 text-brand-cream transition-colors hover:border-brand-yellow hover:text-brand-yellow"
+            >
+              <FacebookIcon className="h-5 w-5" />
+            </a>
+            <a
+              href={siteConfig.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={t.a11y.instagram}
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-brand-cream/30 text-brand-cream transition-colors hover:border-brand-yellow hover:text-brand-yellow"
+            >
+              <InstagramIcon className="h-5 w-5" />
+            </a>
+          </div>
         </motion.div>
       </div>
     </section>
