@@ -4,6 +4,8 @@ import { Send } from 'lucide-react'
 import { getWhatsAppUrl } from '../config/siteConfig'
 import { useLanguage } from '../context/useLanguage'
 import { getSupabaseClient } from '../lib/supabase'
+import { CustomSelect } from '../components/CustomSelect'
+import { DatePicker } from '../components/DatePicker'
 import { SectionHeading } from '../components/SectionHeading'
 import { revealContainer, revealItem, viewportOnce } from '../lib/motion'
 
@@ -22,8 +24,18 @@ function isValidPhone(phone: string, countryCode: string): boolean {
   }
 }
 
+function formatPreferredDate(value: string, isRtl: boolean): string {
+  const [year, month, day] = value.split('-').map(Number)
+  if (!year || !month || !day) return value
+  return new Intl.DateTimeFormat(isRtl ? 'ar-EG-u-nu-latn' : 'en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  }).format(new Date(year, month - 1, day))
+}
+
 export function RegistrationSection() {
-  const { t, isRtl } = useLanguage()
+  const { t, isRtl, lang } = useLanguage()
   const reduce = useReducedMotion()
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
@@ -33,6 +45,8 @@ export function RegistrationSection() {
   const [subjects, setSubjects] = useState<string[]>([])
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [submitting, setSubmitting] = useState(false)
+  const today = new Date()
+  const todayIso = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`
 
   const subjectOptions = Object.values(t.courses.items).map((course) => course.name)
 
@@ -59,12 +73,11 @@ export function RegistrationSection() {
     const trimmedName = name.trim()
     const trimmedPhone = phone.trim()
     const fullPhone = `+${countryCode} ${trimmedPhone}`
-    const dayLabel = t.registration.days[Number(preferredDay)]
     const message = [
       t.registration.whatsappMessageTitle,
       `${t.registration.nameLabel}: ${trimmedName}`,
       `${t.registration.phoneLabel}: ${fullPhone}`,
-      `${t.registration.preferredDayLabel}: ${dayLabel}`,
+      `${t.registration.preferredDayLabel}: ${formatPreferredDate(preferredDay, isRtl)}`,
       `${t.registration.levelsLabel}: ${levels.join(isRtl ? '، ' : ', ')}`,
       `${t.registration.subjectsLabel}: ${subjects.join(isRtl ? '، ' : ', ')}`,
     ].join('\n')
@@ -133,18 +146,6 @@ export function RegistrationSection() {
                 {t.registration.phoneLabel} <span className="text-brand-coral">*</span>
               </label>
               <div className="flex gap-2">
-                <select
-                  id="lead-country"
-                  name="countryCode"
-                  aria-label={t.registration.phoneCountryLabel}
-                  value={countryCode}
-                  onChange={(event) => setCountryCode(event.target.value)}
-                  className="min-h-[52px] w-[46%] min-w-0 rounded-2xl border border-brand-purple/15 bg-brand-cream/40 px-2 py-3 text-sm text-brand-ink outline-none transition focus:border-brand-lavender focus:ring-4 focus:ring-brand-lavender/15 sm:w-auto sm:px-4 sm:text-base"
-                >
-                  {t.registration.phoneCountries.map((country) => (
-                    <option key={country.code} value={country.code}>{country.label}</option>
-                  ))}
-                </select>
                 <input
                   id="lead-phone"
                   name="phone"
@@ -160,6 +161,15 @@ export function RegistrationSection() {
                   aria-invalid={errors.phone ? 'true' : undefined}
                   aria-describedby={errors.phone ? 'lead-phone-error' : undefined}
                 />
+                <CustomSelect
+                  id="lead-country"
+                  name="countryCode"
+                  ariaLabel={t.registration.phoneCountryLabel}
+                  value={countryCode}
+                  onChange={setCountryCode}
+                  options={t.registration.phoneCountries.map((country) => ({ value: country.code, label: country.label, short: `+${country.code}` }))}
+                  className="w-[46%] min-w-0 sm:w-auto"
+                />
               </div>
               {errors.phone ? <p id="lead-phone-error" className="mt-2 text-sm font-semibold text-brand-coral">{errors.phone}</p> : null}
             </div>
@@ -168,21 +178,17 @@ export function RegistrationSection() {
               <label htmlFor="preferred-day" className="mb-2 block text-sm font-bold text-brand-purple">
                 {t.registration.preferredDayLabel} <span className="text-brand-coral">*</span>
               </label>
-              <select
+              <DatePicker
                 id="preferred-day"
                 name="preferredDay"
-                required
+                lang={lang}
+                min={todayIso}
                 value={preferredDay}
-                onChange={(event) => setPreferredDay(event.target.value)}
-                className="min-h-[52px] w-full rounded-2xl border border-brand-purple/15 bg-brand-cream/40 px-4 py-3 text-base text-brand-ink outline-none transition focus:border-brand-lavender focus:ring-4 focus:ring-brand-lavender/15"
-                aria-invalid={errors.preferredDay ? 'true' : undefined}
-                aria-describedby={errors.preferredDay ? 'preferred-day-error' : undefined}
-              >
-                <option value="">{t.registration.preferredDayPlaceholder}</option>
-                {t.registration.days.map((day, index) => (
-                  <option key={day} value={index}>{day}</option>
-                ))}
-              </select>
+                onChange={setPreferredDay}
+                placeholder={t.registration.preferredDayPlaceholder}
+                invalid={Boolean(errors.preferredDay)}
+                describedBy={errors.preferredDay ? 'preferred-day-error' : undefined}
+              />
               {errors.preferredDay ? <p id="preferred-day-error" className="mt-2 text-sm font-semibold text-brand-coral">{errors.preferredDay}</p> : null}
             </div>
 
